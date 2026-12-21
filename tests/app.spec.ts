@@ -112,6 +112,20 @@ for (const mode of [
       await page.getByRole("button", { name: "Generate address" }).click()
     await expect(address).toHaveText(/^tb1z/)
     const source = await address.innerText()
+    if (mode === "stateful only" || mode === "single only") {
+      await page.getByText("Address details", { exact: true }).click()
+      const root = page
+        .locator(".datum")
+        .filter({ hasText: "Unused stateless commitment" })
+      await expect(root.locator("code")).toHaveText("00".repeat(16))
+      const pk = await page
+        .locator(".datum")
+        .filter({ hasText: "SHRINCS public key" })
+        .locator("code")
+        .innerText()
+      expect(pk.slice(32, 64)).toBe("00".repeat(16))
+      expect(commitment(pk).address).toBe(source)
+    }
     await page.getByText("Request faucet", { exact: true }).click()
     await expect(page.getByText(/Faucet sent/)).toBeVisible()
     expect(claimed).toBe(source)

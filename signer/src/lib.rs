@@ -19,7 +19,7 @@ pub fn generate(
     let (secret, _) = shr::keygen(seed.try_into().map_err(|_| "Expected 48 bytes")?, tree)
         .map_err(|e| e.to_string())?;
     let mut bytes = secret.to_bytes();
-    // An independent random commitment leaves no known stateless signing key.
+    // A disabled path still occupies 16 bytes in the key and signing digest.
     if !unused_sl.is_empty() {
         if unused_sl.len() != 16 || depth == 0 {
             return Err("Invalid path configuration".into());

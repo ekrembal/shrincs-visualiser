@@ -38,7 +38,7 @@ self.onmessage = async ({ data }: MessageEvent<Job>) => {
         random(48),
         single || balanced,
         !sf ? 0 : single ? 1 : depth,
-        sl ? new Uint8Array() : random(16),
+        sl ? new Uint8Array() : new Uint8Array(16),
         sf && single ? random(16) : new Uint8Array()
       )
       const pk = hex.encode(public_key(secret))
